@@ -7,9 +7,8 @@ tags:
   - 證照
   - CJCA
 ---
+# CJCA Certification
 ![圖片描述](/cybersecurity-blog/static/cjca.png)
-# OSCP Certification
-
 ## Overview
 
 My CJCA learning journey.
