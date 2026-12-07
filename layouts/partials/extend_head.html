@@ -4,3 +4,8 @@
     <link rel="stylesheet" href="{{ "css/htb.css" | relURL }}">
   {{ end }}
 {{ end }}
+
+{{ if .IsHome }}
+<link rel="stylesheet"
+      href="{{ "css/home-certifications.css" | relURL }}">
+{{ end }}
