@@ -1,0 +1,46 @@
+
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+
+    <div class="entry-content">
+        {{ .Content | markdownify }}
+    </div>
+
+    <!-- Certifications -->
+    <section class="home-certifications">
+
+        <h2>Certifications</h2>
+
+        <p class="cert-subtitle">
+            Professional Certifications & Achievements
+        </p>
+
+        <div class="cert-grid">
+
+            <a href="{{ "static/cjca.png" | relURL }}"
+               target="_blank">
+                <img src="{{ "static/cjca.png" | relURL }}"
+                     alt="CJCA Certification">
+            </a>
+
+            <a href="{{ "certifications/CEH.png" | relURL }}"
+               target="_blank">
+                <img src="{{ "certifications/CEH.png" | relURL }}"
+                     alt="CEH Certification">
+            </a>
+
+
+        </div>
+
+    </section>
+
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "Context" site.Home "icons" site.Params.socialIcons) }}
+    </footer>
+
+</article>
+{{- end }}
