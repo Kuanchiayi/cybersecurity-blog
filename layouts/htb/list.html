@@ -1,0 +1,169 @@
+
+{{ define "main" }}
+{{ $pages := .RegularPagesRecursive.ByDate.Reverse }}
+{{ $count := len $pages }}
+
+<div class="htb-page">
+
+  <!-- Counter -->
+  <div class="htb-counter-area">
+    <div class="htb-counter" id="htb-count">
+      {{ printf "%06d" $count }}
+    </div>
+    <div class="htb-counter-label">TOTAL HTB WRITEUPS</div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="htb-layout">
+
+    <!-- Sidebar Filters -->
+    <aside class="htb-sidebar">
+
+      <button class="htb-filter active" data-filter="all">
+        ALL
+      </button>
+
+      <button class="htb-filter" data-filter="linux">
+        Linux
+      </button>
+
+      <button class="htb-filter" data-filter="windows">
+        Windows
+      </button>
+
+      <button class="htb-filter" data-filter="web">
+        Web
+      </button>
+
+      <button class="htb-filter" data-filter="active directory">
+        Active Directory
+      </button>
+
+      <button class="htb-filter" data-filter="other">
+        Other
+      </button>
+
+    </aside>
+
+    <!-- Article List -->
+    <section class="htb-articles">
+
+      <header class="htb-heading">
+        <h1>{{ .Title }}</h1>
+        <p>
+          {{ .Description | default "Hack The Box machine writeups, security research and technical notes." }}
+        </p>
+      </header>
+
+      {{ range $pages }}
+
+      {{ $tags := delimit .Params.tags "|" | lower }}
+
+      <article class="htb-card"
+        data-tags="{{ $tags }}">
+
+        <a class="htb-card-link" href="{{ .RelPermalink }}">
+
+          <h2>{{ .Title }}</h2>
+
+          <p class="htb-description">
+            {{ with .Description }}
+              {{ . }}
+            {{ else }}
+              {{ .Summary | plainify | truncate 200 }}
+            {{ end }}
+          </p>
+
+          <div class="htb-tags">
+            <span class="htb-tag htb-tag-main">HTB</span>
+
+            {{ range .Params.tags }}
+              <span class="htb-tag">{{ . }}</span>
+            {{ end }}
+          </div>
+
+          <div class="htb-meta">
+            <span>{{ .Date.Format "2006-01-02" }}</span>
+            <span>{{ .ReadingTime }} min</span>
+            <span>{{ .WordCount }} words</span>
+            <span>Cybersecurity</span>
+          </div>
+
+        </a>
+
+      </article>
+
+      {{ else }}
+
+      <div class="htb-empty">
+        <h2>No Writeups Yet</h2>
+        <p>Your HTB articles will appear here.</p>
+      </div>
+
+      {{ end }}
+
+    </section>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const filters = document.querySelectorAll(".htb-filter");
+  const cards = document.querySelectorAll(".htb-card");
+  const counter = document.getElementById("htb-count");
+
+  const knownTags = [
+    "linux",
+    "windows",
+    "web",
+    "active directory"
+  ];
+
+  filters.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      filters.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      const filter = button.dataset.filter;
+      let visible = 0;
+
+      cards.forEach(function (card) {
+
+        const tags = (card.dataset.tags || "")
+          .split("|")
+          .map(tag => tag.trim());
+
+        let show = false;
+
+        if (filter === "all") {
+          show = true;
+        } else if (filter === "other") {
+          show = !tags.some(tag => knownTags.includes(tag));
+        } else {
+          show = tags.includes(filter);
+        }
+
+        card.style.display = show ? "block" : "none";
+
+        if (show) visible++;
+
+      });
+
+      counter.textContent = String(visible).padStart(6, "0");
+
+    });
+
+  });
+
+});
+</script>
+
+{{ end }}
