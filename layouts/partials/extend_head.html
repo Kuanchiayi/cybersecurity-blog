@@ -1,0 +1,6 @@
+
+{{ if .IsSection }}
+  {{ if eq .Section "htb" }}
+    <link rel="stylesheet" href="{{ "css/htb.css" | relURL }}">
+  {{ end }}
+{{ end }}
