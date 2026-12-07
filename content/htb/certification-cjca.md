@@ -8,7 +8,7 @@ tags:
   - CJCA
 ---
 # CJCA Certification
-![圖片描述](/cybersecurity-blog/static/cjca.png)
+![圖片描述](/static/cjca.png)
 ## Overview
 
 My CJCA learning journey.
