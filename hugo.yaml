@@ -1,0 +1,57 @@
+
+baseURL: "https://Kuanchiayi.github.io/cybersecurity-blog/"
+languageCode: zh-tw
+title: "Cybersecurity Blog"
+theme: PaperMod
+
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+params:
+  env: production
+  defaultTheme: auto
+  description: "Cybersecurity, Hack The Box, CTF and Security Research"
+
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+
+  homeInfoParams:
+    Title: "Cybersecurity Notes"
+    Content: >
+      Welcome to my cybersecurity blog.
+      Documenting my journey in Hack The Box,
+      CTF, Web Security and Penetration Testing.
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/Kuanchiayi"
+
+menu:
+  main:
+    - identifier: home
+      name: Home
+      url: /
+      weight: 1
+    - identifier: htb
+      name: HTB
+      url: /categories/htb/
+      weight: 2
+    - identifier: ctf
+      name: CTF
+      url: /categories/ctf/
+      weight: 3
+    - identifier: writeups
+      name: Writeups
+      url: /archives/
+      weight: 4
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 5
