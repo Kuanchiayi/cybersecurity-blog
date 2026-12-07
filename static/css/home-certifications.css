@@ -1,5 +1,7 @@
 
-/* Home Certifications */
+/* =================================
+   HOME CERTIFICATIONS
+================================= */
 
 .home-certifications {
     margin-top: 40px;
@@ -19,6 +21,8 @@
     margin-bottom: 25px;
 }
 
+/* Auto Responsive Grid */
+
 .cert-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -26,30 +30,120 @@
     align-items: center;
 }
 
+/* Certificate Container */
+
 .cert-grid a {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    transition: transform .25s ease;
+    padding: 12px;
+    transition: transform .35s ease;
 }
 
+/* Hover Animation */
+
 .cert-grid a:hover {
-    transform: translateY(-7px) scale(1.04);
+    transform: translateY(-7px) scale(1.05);
 }
+
+/* Certificate Images */
 
 .cert-grid img {
     width: 100%;
     max-width: 180px;
     height: auto;
     object-fit: contain;
+
     border: none;
     background: transparent;
+
+    transition:
+        filter .35s ease,
+        transform .35s ease;
+
+    /* Default Glow */
+    filter:
+        drop-shadow(0 0 8px rgba(0, 255, 200, .25))
+        drop-shadow(0 0 18px rgba(0, 255, 200, .15));
 }
 
+/* =================================
+   INDIVIDUAL NEON COLORS
+================================= */
+
+/* Cyan - OSCE3 / OSWE */
+
+.glow-cyan {
+    filter:
+        drop-shadow(0 0 10px rgba(0, 220, 255, .55))
+        drop-shadow(0 0 22px rgba(0, 220, 255, .3)) !important;
+}
+
+/* Green - OSED */
+
+.glow-green {
+    filter:
+        drop-shadow(0 0 10px rgba(0, 255, 160, .55))
+        drop-shadow(0 0 22px rgba(0, 255, 160, .3)) !important;
+}
+
+/* Lime - OSEP */
+
+.glow-lime {
+    filter:
+        drop-shadow(0 0 10px rgba(100, 255, 0, .55))
+        drop-shadow(0 0 22px rgba(100, 255, 0, .3)) !important;
+}
+
+/* Pink - OSWA */
+
+.glow-pink {
+    filter:
+        drop-shadow(0 0 10px rgba(255, 40, 120, .6))
+        drop-shadow(0 0 22px rgba(255, 40, 120, .35)) !important;
+}
+
+/* Orange - OSCP */
+
+.glow-orange {
+    filter:
+        drop-shadow(0 0 10px rgba(255, 110, 0, .6))
+        drop-shadow(0 0 22px rgba(255, 110, 0, .35)) !important;
+}
+
+/* Red - OSCP+ */
+
+.glow-red {
+    filter:
+        drop-shadow(0 0 10px rgba(255, 80, 50, .5))
+        drop-shadow(0 0 22px rgba(255, 80, 50, .3)) !important;
+}
+
+/* =================================
+   HOVER GLOW
+================================= */
+
+.cert-grid a:hover img {
+    transform: scale(1.08);
+
+    filter:
+        drop-shadow(0 0 12px rgba(0, 255, 200, .7))
+        drop-shadow(0 0 28px rgba(0, 255, 200, .45));
+}
+
+/* =================================
+   MOBILE
+================================= */
+
 @media (max-width: 650px) {
+
     .cert-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
     }
+
+    .cert-grid img {
+        max-width: 150px;
+    }
+
 }
