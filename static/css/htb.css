@@ -1,0 +1,226 @@
+
+/* =========================
+   HTB PAGE
+========================= */
+
+body:has(.htb-page) {
+    background: #050505;
+}
+
+body:has(.htb-page) .main {
+    max-width: 1100px;
+}
+
+.htb-page {
+    color: #eeeeee;
+    width: 100%;
+    padding: 35px 0 80px;
+}
+
+/* Counter */
+
+.htb-counter-area {
+    text-align: center;
+    margin: 25px 0 75px;
+}
+
+.htb-counter {
+    color: #39ef32;
+    font-family: monospace;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: 15px;
+    padding-left: 15px;
+}
+
+.htb-counter-label {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+/* Main Layout */
+
+.htb-layout {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 35px;
+    max-width: 930px;
+    margin: auto;
+}
+
+/* Sidebar */
+
+.htb-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.htb-filter {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 15px;
+    background: #111111;
+    color: #bbbbbb;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all .2s ease;
+}
+
+.htb-filter:hover {
+    background: #222;
+    color: white;
+}
+
+.htb-filter.active {
+    background: #dedede;
+    color: #111111;
+}
+
+/* Heading */
+
+.htb-heading {
+    margin-bottom: 30px;
+}
+
+.htb-heading h1 {
+    color: #f4f4f4;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.htb-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Article Cards */
+
+.htb-articles {
+    min-width: 0;
+}
+
+.htb-card {
+    background: #101010;
+    border: 1px solid #171717;
+    border-radius: 15px;
+    margin-bottom: 24px;
+    padding: 35px 30px;
+    transition: transform .2s, border-color .2s;
+}
+
+.htb-card:hover {
+    transform: translateY(-3px);
+    border-color: #333;
+}
+
+.htb-card-link {
+    display: block;
+    text-decoration: none;
+}
+
+.htb-card h2 {
+    color: #f1f1f1;
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+.htb-card:hover h2 {
+    color: #39ef32;
+}
+
+.htb-description {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* Tags */
+
+.htb-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.htb-tag {
+    background: #202020;
+    color: #aaa;
+    border-radius: 5px;
+    font-size: 10px;
+    padding: 5px 9px;
+}
+
+.htb-tag-main {
+    background: #17331a;
+    color: #50e85a;
+}
+
+/* Metadata */
+
+.htb-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #666;
+    font-size: 10px;
+    font-family: monospace;
+}
+
+.htb-empty {
+    padding: 50px 20px;
+    text-align: center;
+    background: #101010;
+    border-radius: 15px;
+    color: #888;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+
+    .htb-page {
+        padding-top: 20px;
+    }
+
+    .htb-counter-area {
+        margin: 20px 0 40px;
+    }
+
+    .htb-counter {
+        font-size: 28px;
+        letter-spacing: 9px;
+    }
+
+    .htb-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .htb-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .htb-filter {
+        padding: 12px 5px;
+        font-size: 11px;
+    }
+
+    .htb-card {
+        padding: 25px 20px;
+    }
+
+    .htb-card h2 {
+        font-size: 17px;
+    }
+
+    .htb-heading h1 {
+        font-size: 25px;
+    }
+}
