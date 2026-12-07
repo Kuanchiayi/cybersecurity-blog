@@ -55,6 +55,10 @@ menu:
       name: About
       url: /about/
       weight: 5
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 6
 outputs:
   home:
     - HTML
