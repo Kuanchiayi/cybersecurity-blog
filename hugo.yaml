@@ -41,7 +41,7 @@ menu:
       weight: 1
     - identifier: htb
       name: HTB
-      url: /categories/htb/
+      url: /htb/
       weight: 2
     - identifier: ctf
       name: CTF
