@@ -23,7 +23,7 @@ params:
   TocOpen: false
 
   homeInfoParams:
-    Title: "Cybersecurity Notes"
+    Title: "Cybersecurity blog"
     Content: >
       Welcome to my cybersecurity blog.
       Documenting my journey in Hack The Box,
@@ -55,10 +55,7 @@ menu:
       name: About
       url: /about/
       weight: 5
-    - identifier: search
-      name: Search
-      url: /search/
-      weight: 6
+    
 outputs:
   home:
     - HTML
